@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.12
+
+- Add read-only production SQLite diagnostics CLI
+- Reduce history growth and protect scheduled scrapes after restarts
+
 ## 0.3.11
 
 - Cache storage usage after scrapes to stop panel timeouts

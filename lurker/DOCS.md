@@ -26,10 +26,11 @@ Lurker spaces API requests at least 1.1 seconds apart across boards, including r
 | interval_hours | 6 | Hours between scrape cycles |
 | retention_days | 30 | Keep wordcloud images and summaries this long |
 | history_retention_days | 180 | Keep analytics snapshots this long (the database file is kept) |
+| exact_wordcloud_retention_days | 0 | Keep exact wordcloud inputs this many days. Zero follows analytics retention. |
 | max_threads | 200 | Threads sampled per board, most recently modified first |
 | request_delay_ms | 1100 | Minimum spacing between API requests; lower values are raised to 1100 quietly |
 | scrape_timeout_seconds | 10800 | Per-board timeout |
-| run_on_startup | true | Scrape once when the app starts |
+| run_on_startup | true | Start an extra scrape when there is room before the next scheduled run |
 | log_level | info | debug, info, warning or error |
 | notification_targets | [] | Opted-in notify.mobile_app_... actions |
 
@@ -110,8 +111,7 @@ entered topic history).
 
 Historical topic storage defaults to 1500 terms per focus per scrape; set
 `history_max_topics: 0` to retain all terms at the cost of disk space.
-The dashboard displays SQLite storage (including WAL), with a warning above
-256 MiB. Configured boards are safely serialized across concurrent scraping
+The dashboard displays SQLite storage (including WAL), free space and recent growth. Configured boards are safely serialized across concurrent scraping
 processes, and API cooldown state is atomically persisted. Malformed cooldown
 state stops requests rather than risking an API-rate violation. Changes to
 `interval_hours` are detected while the scheduler waits. New historical
@@ -120,11 +120,20 @@ snapshots include the start and end of the actual collection window.
 
 ## Wordclouds on demand (v0.3)
 
-Home Assistant no longer renders or permanently archives a new PNG after each
-scheduled scrape. Instead it saves **all original wordcloud frequencies and
-sentiment colours** as a compressed snapshot in the history database, separate
-from the top-1,500 historical topic metrics. Opening a wordcloud renders it
-from that snapshot without contacting 4chan or rerunning NLP.
+Home Assistant saves the frequencies and sentiment colours of the up to 10,000
+labels the renderer can draw. Earlier full-vocabulary snapshots still render.
+The separate `history_max_topics` setting controls which measurements are
+available for charts. A worker prepares recent PNGs, and the dashboard can
+render images on request from SQLite.
+
+- `exact_wordcloud_retention_days` defaults to **0**, which keeps exact inputs for
+  the full analytics history. Set it to **7** to keep one week of exact inputs.
+  Expiry runs in small batches after scrape cycles. It always preserves the latest
+  exact image for each board and focus while its scrape remains in history.
+  After expiry, the gallery and image links show **Drawn from topic history**
+  when stored terms are available. These images use the saved display label and
+  distinct-post frequency for each retained topic. Reducing the setting
+  permanently releases expired inputs. Increasing it affects future retention.
 
 - **Latest** and **History** still show wordclouds and support the image viewer.
   New snapshots remain available for `history_retention_days` (default 180).
@@ -144,11 +153,10 @@ from that snapshot without contacting 4chan or rerunning NLP.
 - This is an in-place history SQLite migration to schema **v5**. Do **not**
   delete `history.sqlite3` when upgrading. Rendering snapshots add compressed
   aggregate data to that database, so actual disk savings depend on the board.
-  The existing 256 MiB history-size warning still applies.
 - The CLI remains backward-compatible: `wordcloud` still writes PNGs unless
   `--defer-wordclouds` is supplied with history enabled. The HA scheduler
   supplies that flag.
 
 The rendering snapshot holds aggregate terms and scores, not original post
-text. Historical retention removes each snapshot and its rendering inputs
-together; it never retains old visual data beyond the configured history period.
+text. Removing an analytics snapshot at the end of its retention period also
+removes any exact image inputs still associated with that snapshot.

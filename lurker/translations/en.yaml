@@ -2,3 +2,6 @@ configuration:
   selected_boards:
     name: Boards
     description: Choose boards by code and name, for example b - Random.
+  exact_wordcloud_retention_days:
+    name: Exact wordcloud retention (days)
+    description: "0 keeps exact images for the full analytics history. Set 7 for a week of exact images plus the latest per board and focus. Older clouds use saved topic measurements."
