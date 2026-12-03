@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.13
+
+- Require explicit evidence before treating common words as crypto tickers
+
 ## 0.3.12
 
 - Add read-only production SQLite diagnostics CLI
