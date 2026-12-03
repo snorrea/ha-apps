@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.14
+
+- Resolve ticker evidence before deduplicating spaCy spans
+
 ## 0.3.13
 
 - Require explicit evidence before treating common words as crypto tickers
