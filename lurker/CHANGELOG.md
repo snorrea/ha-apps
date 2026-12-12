@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.15
+
+- Load selected topic charts independently of board overviews
+- Fix Home Assistant notification links, legacy options and storage scans
+
 ## 0.3.14
 
 - Resolve ticker evidence before deduplicating spaCy spans

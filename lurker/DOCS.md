@@ -34,7 +34,7 @@ Lurker spaces API requests at least 1.1 seconds apart across boards, including r
 | log_level | info | debug, info, warning or error |
 | notification_targets | [] | Opted-in notify.mobile_app_... actions |
 
-The workers option from 0.2 is removed. Delete it from saved options if present.
+Lurker removes the retired workers option from saved Supervisor settings at startup.
 
 In **Configuration**, choose boards by code and name, for example `b - Random`.
 Lurker converts saved board lists to labels on first start after upgrading.
