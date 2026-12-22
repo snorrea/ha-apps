@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.19
+
+- Rank threads by engagement and process all captured text in each selected thread
+
 ## 0.3.18
 
 - Keep names and board language in digests with configurable NSFW filtering
