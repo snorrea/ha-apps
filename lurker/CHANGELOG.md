@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- Keep digest paragraphs complete and recover missing disputes from cited notes
+
 ## 0.4.2
 
 - Match HA discussion board labels and add an expanding ingress prompt editor
