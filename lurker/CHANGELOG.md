@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.18
+
+- Keep names and board language in digests with configurable NSFW filtering
+
 ## 0.3.17
 
 - Queue all configured discussion digests and show per-board progress

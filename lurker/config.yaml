@@ -1,5 +1,5 @@
 name: Lurker
-version: "0.3.17"
+version: "0.3.18"
 slug: lurker
 description: Scrape 4chan boards on a schedule and browse sentiment wordclouds in Home Assistant.
 url: https://github.com/snorrea/ha-apps/tree/main/lurker
@@ -48,6 +48,7 @@ options:
   discussion_boards: []
   discussion_hours: 48
   digest_days: 30
+  nsfw_filter: true
   ollama_url: ""
   ollama_model: "qwen3.5:9b"
   notification_targets: []
@@ -148,6 +149,7 @@ schema:
     - str
   discussion_hours: int(24,168)
   digest_days: int(1,90)
+  nsfw_filter: bool
   ollama_url: str?
   ollama_model: str
   notification_targets:
