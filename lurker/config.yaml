@@ -1,5 +1,5 @@
 name: Lurker
-version: "0.3.15"
+version: "0.3.16"
 slug: lurker
 description: Scrape 4chan boards on a schedule and browse sentiment wordclouds in Home Assistant.
 url: https://github.com/snorrea/ha-apps/tree/main/lurker
@@ -21,6 +21,7 @@ homeassistant_api: true
 # Stop the app while Supervisor copies the history database and its sidecars.
 backup: cold
 backup_exclude:
+  - output/discussion-evidence
   - output/cache/*/catalog.json
   - output/cache/*/[0-9]*.json
   - output/cache/*/.*.json.*.tmp
@@ -44,6 +45,11 @@ options:
   scrape_timeout_seconds: 10800
   run_on_startup: true
   log_level: info
+  discussion_boards: []
+  discussion_hours: 48
+  digest_days: 30
+  ollama_url: ""
+  ollama_model: "qwen3.5:9b"
   notification_targets: []
 schema:
   # Supervisor validates before startup. A new key lets old options migrate
@@ -138,6 +144,12 @@ schema:
   scrape_timeout_seconds: int(300,86400)
   run_on_startup: bool
   log_level: list(debug|info|warning|error)
+  discussion_boards:
+    - str
+  discussion_hours: int(24,168)
+  digest_days: int(1,90)
+  ollama_url: str?
+  ollama_model: str
   notification_targets:
     - str
 ports:

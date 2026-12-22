@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.16
+
+- Add per-board discussion digests with same-host or LAN Ollama
+
 ## 0.3.15
 
 - Load selected topic charts independently of board overviews
