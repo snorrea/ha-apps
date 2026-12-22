@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- V0.4.0 · Configurable executive summaries for board digests
+
 ## 0.3.21
 
 - Maintenance and reliability updates.
