@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Select Ollama prompt profiles by model and digest stage
+
 ## 0.4.0
 
 - V0.4.0 · Configurable executive summaries for board digests
