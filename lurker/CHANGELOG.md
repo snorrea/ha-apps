@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.21
+
+- Maintenance and reliability updates.
+
 ## 0.3.20
 
 - Recover from invalid Ollama answers without dropping discussion evidence
