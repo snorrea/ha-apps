@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.17
+
+- Queue all configured discussion digests and show per-board progress
+
 ## 0.3.16
 
 - Add per-board discussion digests with same-host or LAN Ollama
