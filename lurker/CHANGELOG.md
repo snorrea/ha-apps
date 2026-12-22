@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.20
+
+- Recover from invalid Ollama answers without dropping discussion evidence
+
 ## 0.3.19
 
 - Rank threads by engagement and process all captured text in each selected thread
