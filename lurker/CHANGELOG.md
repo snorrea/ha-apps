@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- Match HA discussion board labels and add an expanding ingress prompt editor
+
 ## 0.4.1
 
 - Select Ollama prompt profiles by model and digest stage
