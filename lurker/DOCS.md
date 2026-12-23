@@ -20,19 +20,59 @@ Lurker spaces API requests at least 1.1 seconds apart across boards, including r
 
 ## Options
 
+Open **Settings → Apps → Lurker → Configuration**. The tables follow the form order and show the keys used in the YAML editor.
+
+### Boards and schedule
+
 | Option | Default | Meaning |
 | --- | --- | --- |
-| selected_boards | `biz - Business & Finance`, `pol - Politically Incorrect` | Boards to sample each cycle |
-| interval_hours | 6 | Hours between scrape cycles |
-| retention_days | 30 | Keep wordcloud images and summaries this long |
-| history_retention_days | 180 | Keep analytics snapshots this long (the database file is kept) |
-| exact_wordcloud_retention_days | 0 | Keep exact wordcloud inputs this many days. Zero follows analytics retention. |
-| max_threads | 200 | Threads sampled per board, most recently modified first |
-| request_delay_ms | 1100 | Minimum spacing between API requests; lower values are raised to 1100 quietly |
-| scrape_timeout_seconds | 10800 | Per-board timeout |
-| run_on_startup | true | Start an extra scrape when there is room before the next scheduled run |
-| log_level | info | debug, info, warning or error |
-| notification_targets | [] | Opted-in notify.mobile_app_... actions |
+| `selected_boards` | `biz - Business & Finance`, `pol - Politically Incorrect` | Choose boards to scrape. Clear the list to pause collection. |
+| `interval_hours` | `6` | Hours between scheduled scrapes. Shorter intervals produce more history. |
+| `run_on_startup` | `true` | Request an extra scrape if there is time before the next scheduled run. |
+| `max_threads` | `200` | Sample up to this many threads per board, most recently updated first. |
+| `request_delay_ms` | `1100` | Minimum delay between requests in milliseconds. Lurker enforces a minimum of 1,100 ms. |
+| `scrape_timeout_seconds` | `10800` | Time allowed for each board, including analysis. The default is three hours. |
+
+### History and storage
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `history_retention_days` | `180` | Delete analytics snapshots and their wordclouds after this many days. |
+| `exact_wordcloud_retention_days` | `0` | Follow analytics history at 0. Set 7 for a week of exact clouds plus the latest per board and focus. Older clouds can be approximated from retained topics. |
+| `retention_days` | `30` | Delete legacy PNG and JSON files after this many days. Database snapshots are unaffected. |
+| `history_max_topics` | `1500` | Maximum topics saved per focus in each new snapshot. Use 0 for all topics. Lower limits can leave gaps in charts for less frequent terms. |
+| `nlp_cache_max_mib` | `256` | Soft disk budget in MiB for text analysis shared across boards. A larger cache can reduce repeated work. |
+
+Shorter retention periods apply to existing data. Raising a limit later cannot
+restore deleted data. Check your backup before shortening retention.
+
+### Discussion digests
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `selected_discussion_boards` | `[]` | Choose a subset of Boards for discussion collection. Leave empty to disable collection. |
+| `discussion_hours` | `48` | Hours to keep collected posts. Each digest covers the preceding 24 hours. |
+| `digest_days` | `30` | Days to keep saved editions and their executive summaries. Shortening this deletes older editions. |
+
+### Ollama and executive summaries
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `ollama_url` | Empty | Address of a trusted server that receives post text, such as `http://desktop.local:11434`. Leave blank to collect without generating digests. |
+| `ollama_model` | `qwen3.5:9b` | Installed model name and tag. Choose a model that supports structured JSON output. |
+| `ollama_prompt_profile` | `auto` | Match instructions to the model name automatically, or select a profile for a custom alias. |
+| `nsfw_filter` | `true` | Ask the model to paraphrase explicit language. This cannot guarantee safe output. |
+| `executive_prompt` | Empty | Give the model a reader, focus and length. Leave blank to skip automatic executive summaries unless a board has its own prompt. |
+| `executive_board_prompts` | `[]` | Each entry pairs a short `board` code such as `g` with a `prompt` that replaces the shared instructions for that board. |
+
+### Notifications and logging
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `notification_targets` | `[]` | Add one Companion App action per phone, such as `notify.mobile_app_my_iphone`, for fresh analysis alerts. Leave empty to disable them. |
+| `log_level` | `info` | Choose `debug` for troubleshooting, `info` for progress, or `warning` or `error` for fewer messages. |
+
+Under **Network**, leave `8099/tcp` disabled for normal Home Assistant Ingress access. Set a host port only for direct dashboard access.
 
 Lurker removes the retired workers option from saved Supervisor settings at startup.
 
@@ -44,6 +84,21 @@ the short codes. An empty selection pauses board collection.
 In the YAML editor, use `selected_boards` for the list of labels. If migration
 reports an invalid saved entry, select the intended boards in Configuration,
 save, and restart Lurker.
+
+## Running a discussion digest
+
+Choose a board in **Discussion digest**. **Refresh view** reloads the selected
+edition and progress without starting a scrape or calling Ollama.
+
+- **Generate /biz/** makes today's digest from posts collected for that board.
+- **Collect & generate /fit/** appears when posts are missing or stale. It
+  scrapes only the selected board, then queues its digest. If a scrape is
+  already running, wait for it to finish and select **Refresh view**.
+- **Generate all** works through enabled discussion boards in sequence using
+  saved posts only. Boards without fresh data cannot produce a new edition.
+
+Generation replaces today's edition only on success. **Rewrite summary**
+updates only the executive summary of the selected edition.
 
 ## Analytics
 
@@ -128,12 +183,20 @@ render images on request from SQLite.
 
 - `exact_wordcloud_retention_days` defaults to **0**, which keeps exact inputs for
   the full analytics history. Set it to **7** to keep one week of exact inputs.
-  Expiry runs in small batches after scrape cycles. It always preserves the latest
+  A background worker expires up to 32 exact inputs per batch while the scraper
+  is idle. It waits five seconds between active batches, checks again after a
+  minute when caught up and resumes after restart. It always preserves the latest
   exact image for each board and focus while its scrape remains in history.
   After expiry, the gallery and image links show **Drawn from topic history**
   when stored terms are available. These images use the saved display label and
   distinct-post frequency for each retained topic. Reducing the setting
   permanently releases expired inputs. Increasing it affects future retention.
+
+  **Storage and backups** shows the estimated backlog, expired inputs and space
+  reclaimed since startup. The estimate can include protected or legacy entries
+  until the worker finishes checking them. SQLite can reuse free pages immediately.
+  Where incremental reclamation is available, the worker also trims up to 256
+  pages per pass. Disk and backup sizes may take longer to fall.
 
 - **Latest** and **History** still show wordclouds and support the image viewer.
   New snapshots remain available for `history_retention_days` (default 180).

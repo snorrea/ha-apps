@@ -1,7 +1,86 @@
 configuration:
+  # Boards and schedule
   selected_boards:
     name: Boards
-    description: Choose boards by code and name, for example b - Random.
+    description: Choose boards to scrape, such as g - Technology. Clear the list to pause collection.
+  interval_hours:
+    name: Scrape interval (hours)
+    description: Set how often Lurker checks all selected boards. Shorter intervals collect more snapshots and use more disk space.
+  run_on_startup:
+    name: Scrape on startup
+    description: Request an extra scrape when Lurker starts. Lurker skips it if it could delay the next scheduled run.
+  max_threads:
+    name: Threads per board
+    description: Limit how many threads Lurker samples per board, starting with the most recently updated. A smaller sample finishes faster.
+  request_delay_ms:
+    name: Request delay (ms)
+    description: Set the minimum time between 4chan requests. Lurker always waits at least 1,100 ms, even if you enter less.
+  scrape_timeout_seconds:
+    name: Time limit per board (seconds)
+    description: Allow this much time to collect and analyze one board before moving on. The default of 10,800 seconds is three hours.
+
+  # History and storage
+  history_retention_days:
+    name: Analytics history (days)
+    description: Shortening this period permanently deletes older snapshots, including their topic counts, sentiment scores and wordclouds.
   exact_wordcloud_retention_days:
-    name: Exact wordcloud retention (days)
-    description: "0 keeps exact images for the full analytics history. Set 7 for a week of exact images plus the latest per board and focus. Older clouds use saved topic measurements."
+    name: Exact wordclouds (days)
+    description: Use 0 to follow analytics history or 7 for a week plus the latest cloud per board and focus. Once exact inputs expire, saved topics can only approximate the original.
+  retention_days:
+    name: Legacy image and JSON files (days)
+    description: Delete older PNG and JSON files from earlier versions. This setting has no effect on wordclouds stored in the history database.
+  history_max_topics:
+    name: Saved topics per focus
+    description: Limit the topics saved for each focus in each new snapshot. Lower limits can leave rare topics out of charts and search. Use 0 to save all topics.
+  nlp_cache_max_mib:
+    name: Text analysis cache (MiB)
+    description: Set a disk budget for reusing text analysis across boards. A larger cache can speed up repeat scrapes. Analytics history has its own retention period.
+
+  # Discussion digests
+  selected_discussion_boards:
+    name: Discussion boards
+    description: Choose a subset of Boards to include in digests. Clear this list to stop collecting discussion posts.
+  discussion_hours:
+    name: Discussion posts (hours)
+    description: Keep collected posts for this long so you can retry a digest. Each digest still covers the preceding 24 hours.
+  digest_days:
+    name: Saved digests (days)
+    description: Keep each edition and its executive summary for this many days. Shortening the period deletes older editions.
+
+  # Ollama and executive summaries
+  ollama_url:
+    name: Ollama server URL
+    description: Enter a trusted server that can receive post text, such as http://desktop.local:11434. Leave blank to collect posts without generating digests.
+  ollama_model:
+    name: Ollama model
+    description: Enter the exact name and tag of a model installed on the server, such as qwen3.5:9b. The model must support structured JSON output.
+  ollama_prompt_profile:
+    name: Ollama prompt profile
+    description: Use auto to match instructions to the model name. Choose a profile manually if you use a custom model alias.
+  nsfw_filter:
+    name: NSFW filter
+    description: Ask the model to soften explicit wording in summaries. This cannot guarantee safe output. Turn off to retain more of the original wording.
+  executive_prompt:
+    name: Executive prompt
+    description: Tell Ollama who the summary is for and what to emphasize. Leave blank to skip automatic summaries unless a board has its own prompt.
+  executive_board_prompts:
+    name: Executive board prompts
+    description: Override the shared prompt for specific boards. For example, ask for a comparison of technical tradeoffs on /g/. Keep secrets out of prompts.
+    fields:
+      board:
+        name: Board code
+        description: Enter the short code of a discussion board, such as g for Technology.
+      prompt:
+        name: Summary instructions
+        description: Describe the focus, tone or length for this board. These instructions replace the shared executive prompt.
+
+  # Notifications and logging
+  notification_targets:
+    name: Notification targets
+    description: Add one Companion App action per phone, such as notify.mobile_app_my_iphone, to receive analysis updates. Leave empty to disable notifications.
+  log_level:
+    name: Log level
+    description: Use info for routine progress or debug for troubleshooting. Choose warning to hide progress messages or error to show only failures.
+
+network:
+  8099/tcp: Leave disabled to open Lurker through Home Assistant Ingress. Set a host port only if you need direct dashboard access.

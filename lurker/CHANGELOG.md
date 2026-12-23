@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.5
+
+- Run wordcloud cleanup while idle, explain settings and separate digest actions
+
 ## 0.4.4
 
 - Handle board references in repeated attribution and titles
