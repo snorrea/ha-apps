@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.8
+
+- Keep complete evidence for board topics and skip redundant thread summaries
+
 ## 0.4.7
 
 - Skip unavailable digest samples and offer explicit collection for missing boards

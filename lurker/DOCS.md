@@ -102,6 +102,10 @@ edition and progress without starting a scrape or calling Ollama.
   or stale samples and uses saved posts for the rest. Each successful
   collection queues its own digest.
 
+Each board digest covers all available text posts from up to 12 highly
+engaged threads. Longer discussions are processed in batches. Open a topic
+to follow links to the original discussions. Source threads can expire.
+
 Generation replaces today's edition only on success. **Rewrite summary**
 updates only the executive summary of the selected edition.
 
