@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.10
+
+- Show board names in the digest picker and clarify queue statuses
+
 ## 0.4.9
 
 - Honor discussion board selections independently from analytics
