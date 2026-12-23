@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.7
+
+- Skip unavailable digest samples and offer explicit collection for missing boards
+
 ## 0.4.6
 
 - Queue single-board collections behind active scrapes and show waiting boards
