@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4
+
+- Handle board references in repeated attribution and titles
+
 ## 0.4.3
 
 - Keep digest paragraphs complete and recover missing disputes from cited notes
