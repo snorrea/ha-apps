@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- V0.5.1 · Keep supported morning brief stories when other citations fail
+
 ## 0.5.0
 
 - V0.5.0 · Consolidated morning briefs and opt-in phone notifications
