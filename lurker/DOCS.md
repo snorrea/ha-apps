@@ -92,8 +92,10 @@ edition and progress without starting a scrape or calling Ollama.
 
 - **Generate /biz/** makes today's digest from posts collected for that board.
 - **Collect & generate /fit/** appears when posts are missing or stale. It
-  scrapes only the selected board, then queues its digest. If a scrape is
-  already running, wait for it to finish and select **Refresh view**.
+  scrapes only the selected board, then queues its digest. During a scrape,
+  additional boards wait in request order. Each board can be queued once.
+  Collection continues while earlier digests generate. Restarting Lurker clears
+  waiting requests.
 - **Generate all** works through enabled discussion boards in sequence using
   saved posts only. Boards without fresh data cannot produce a new edition.
 

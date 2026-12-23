@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.6
+
+- Queue single-board collections behind active scrapes and show waiting boards
+
 ## 0.4.5
 
 - Run wordcloud cleanup while idle, explain settings and separate digest actions
