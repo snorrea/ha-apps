@@ -2,7 +2,7 @@ configuration:
   # Boards and schedule
   selected_boards:
     name: Boards
-    description: Choose boards to scrape, such as g - Technology. Clear the list to pause collection.
+    description: Choose boards for wordclouds and topic analytics. Discussion boards are selected separately. Clear both lists to pause collection.
   interval_hours:
     name: Scrape interval (hours)
     description: Set how often Lurker checks all selected boards. Shorter intervals collect more snapshots and use more disk space.
@@ -39,7 +39,7 @@ configuration:
   # Discussion digests
   selected_discussion_boards:
     name: Discussion boards
-    description: Choose a subset of Boards to include in digests. Clear this list to stop collecting discussion posts.
+    description: Choose boards for discussion digests independently of Boards. Shared boards are fetched once. Additional boards collect posts only and can extend the scrape cycle. Clear this list to stop collecting discussion posts.
   discussion_hours:
     name: Discussion posts (hours)
     description: Keep collected posts for this long so you can retry a digest. Each digest still covers the preceding 24 hours.

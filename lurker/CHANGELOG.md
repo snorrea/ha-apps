@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.9
+
+- Honor discussion board selections independently from analytics
+
 ## 0.4.8
 
 - Keep complete evidence for board topics and skip redundant thread summaries

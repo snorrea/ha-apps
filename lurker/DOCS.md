@@ -26,7 +26,7 @@ Open **Settings → Apps → Lurker → Configuration**. The tables follow the f
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `selected_boards` | `biz - Business & Finance`, `pol - Politically Incorrect` | Choose boards to scrape. Clear the list to pause collection. |
+| `selected_boards` | `biz - Business & Finance`, `pol - Politically Incorrect` | Choose boards for wordclouds and analytics. Clear both board lists to pause collection. |
 | `interval_hours` | `6` | Hours between scheduled scrapes. Shorter intervals produce more history. |
 | `run_on_startup` | `true` | Request an extra scrape if there is time before the next scheduled run. |
 | `max_threads` | `200` | Sample up to this many threads per board, most recently updated first. |
@@ -50,7 +50,7 @@ restore deleted data. Check your backup before shortening retention.
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `selected_discussion_boards` | `[]` | Choose a subset of Boards for discussion collection. Leave empty to disable collection. |
+| `selected_discussion_boards` | `[]` | Choose discussion boards independently. Leave empty to disable discussion collection. |
 | `discussion_hours` | `48` | Hours to keep collected posts. Each digest covers the preceding 24 hours. |
 | `digest_days` | `30` | Days to keep saved editions and their executive summaries. Shortening this deletes older editions. |
 
@@ -79,13 +79,17 @@ Lurker removes the retired workers option from saved Supervisor settings at star
 In **Configuration**, choose boards by code and name, for example `b - Random`.
 Lurker converts saved board lists to labels on first start after upgrading.
 Reload Configuration to see the converted choices. The dashboard displays
-the short codes. An empty selection pauses board collection.
+the short codes. Clear both lists to pause collection.
 
 In the YAML editor, use `selected_boards` for the list of labels. If migration
 reports an invalid saved entry, select the intended boards in Configuration,
 save, and restart Lurker.
 
 ## Running a discussion digest
+
+Choose **Discussion boards** independently of **Boards**. Scheduled scrapes and
+**Run now** fetch shared boards once. Extra discussion boards collect posts
+only and can lengthen the cycle.
 
 Choose a board in **Discussion digest**. **Refresh view** reloads the selected
 edition and progress without starting a scrape or calling Ollama.
