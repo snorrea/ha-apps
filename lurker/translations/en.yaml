@@ -47,6 +47,29 @@ configuration:
     name: Saved digests (days)
     description: Keep each edition and its executive summary for this many days. Shortening the period deletes older editions.
 
+  # Morning brief
+  briefing_enabled:
+    name: Schedule morning brief
+    description: Combine today's saved discussion digests into one daily edition. Requires discussion boards and Ollama. Manual generation works with the schedule off.
+  briefing_time:
+    name: Morning brief time
+    description: Use HH:MM on the app clock. Allow time for overnight digests to finish. Retries and phone delivery stop after three hours or at midnight.
+  briefing_language:
+    name: Briefing language
+    description: Choose a language your Ollama model supports, such as English or Norwegian Bokmål.
+  briefing_length:
+    name: Briefing length
+    description: Choose short, standard or detailed for the full report. The phone preview stays concise.
+  briefing_targets:
+    name: Morning brief phones
+    description: Add Companion App actions such as notify.mobile_app_my_iphone for scheduled briefings. Generated text may appear on the lock screen. Leave empty to disable brief notifications.
+  briefing_quiet_start:
+    name: Briefing quiet hours start
+    description: Stop sending brief notifications at this time (HH:MM). Set both times equal for no quiet hours.
+  briefing_quiet_end:
+    name: Briefing quiet hours end
+    description: Resume sending at this time (HH:MM) if the delivery window is still open.
+
   # Ollama and executive summaries
   ollama_url:
     name: Ollama server URL

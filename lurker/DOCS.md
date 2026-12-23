@@ -54,6 +54,18 @@ restore deleted data. Check your backup before shortening retention.
 | `discussion_hours` | `48` | Hours to keep collected posts. Each digest covers the preceding 24 hours. |
 | `digest_days` | `30` | Days to keep saved editions and their executive summaries. Shortening this deletes older editions. |
 
+### Morning brief
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `briefing_enabled` | `false` | Schedule one consolidated edition per day. |
+| `briefing_time` | `08:00` | Start time on the app clock, in 24-hour HH:MM format. |
+| `briefing_language` | `English` | Language for generated stories and preview, such as Norwegian Bokmål. |
+| `briefing_length` | `standard` | Choose `short`, `standard` or `detailed` for about 120, 280 or 500 words. |
+| `briefing_targets` | `[]` | Companion App actions for briefing previews only. |
+| `briefing_quiet_start` | `22:00` | Pause brief delivery at this time. |
+| `briefing_quiet_end` | `07:00` | Resume delivery. Equal start and end disable quiet hours. |
+
 ### Ollama and executive summaries
 
 | Option | Default | Meaning |
@@ -84,6 +96,61 @@ the short codes. Clear both lists to pause collection.
 In the YAML editor, use `selected_boards` for the list of labels. If migration
 reports an invalid saved entry, select the intended boards in Configuration,
 save, and restart Lurker.
+
+## Morning brief and phone delivery
+
+Configure discussion boards and a trusted Ollama server first. After generating
+the board digests, choose **Morning brief → Create today’s brief** to try it
+with the schedule off. Check the available boards first. The first successful
+brief is final for that date, even if you later regenerate a board digest.
+Use **Edition** to revisit it and **Full briefing and sources** to open the
+cited threads.
+
+For daily delivery, find your phone in **Developer tools → Actions**. In
+Lurker's **Configuration**, enable **Schedule morning brief** and enter the
+action under **Morning brief phones**. Save and restart. For example, add
+these settings to your existing YAML configuration.
+
+```yaml
+briefing_enabled: true
+briefing_time: "08:00"
+briefing_language: English
+briefing_length: standard
+briefing_targets:
+  - notify.mobile_app_my_iphone
+briefing_quiet_start: "22:00"
+briefing_quiet_end: "07:00"
+```
+
+Leave `briefing_targets` empty for in-app use only. Word cloud notifications
+use their own `notification_targets`. The preview may appear on the lock
+screen and travel through push services. Only add consenting devices.
+Generated text can be inaccurate or offensive even with filtering enabled.
+Tapping opens that date through Home Assistant Ingress. Expired links show
+an unavailable message.
+
+Choose a time after the overnight digests. The same sequential worker uses
+today's available board themes and, where available, yesterday's for comparison.
+It can report top stories, shifts, cross-board themes and disagreements.
+No extra scraping is needed. Input is limited to about 48 KB of theme data.
+The app flags shortened or omitted material. Invalid citations trigger one
+more model attempt. Keep Ollama awake for the brief.
+
+Missing and stale boards are excluded and partial samples are labelled.
+If no board is usable, no brief is published. Lurker retries missing board
+jobs hourly during the window and retries synthesis after 15 minutes on
+failure. The window closes after three hours or at midnight, whichever comes
+first. Yesterday’s briefing is never sent as today’s. After the window you
+can still generate an in-app edition manually.
+
+Quiet hours defer delivery within the window. An early manual edition is
+eligible at the scheduled time. Changed board selections or an included
+sample at least 24 hours old block delivery. Each phone gets at most one
+attempt per edition, even across restarts. If a request times out or the app
+stops during delivery, look for an unconfirmed attempt on the saved brief.
+Home Assistant accepting the request does not confirm receipt on the phone.
+Briefings, source links and delivery records expire with `digest_days`.
+Upgrades retain existing digests and leave scheduled briefings off.
 
 ## Running a discussion digest
 

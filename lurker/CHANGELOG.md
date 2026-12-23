@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- V0.5.0 · Consolidated morning briefs and opt-in phone notifications
+
 ## 0.4.11
 
 - Collect fresh posts for every digest board on request
