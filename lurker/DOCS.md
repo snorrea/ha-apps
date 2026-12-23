@@ -61,6 +61,7 @@ restore deleted data. Check your backup before shortening retention.
 | `briefing_enabled` | `false` | Schedule one consolidated edition per day. |
 | `briefing_time` | `08:00` | Start time on the app clock, in 24-hour HH:MM format. |
 | `briefing_language` | `English` | Language for generated stories and preview, such as Norwegian Bokmål. |
+| `briefing_prompt` | Empty | Optional tone and topic preferences for the report. Only the first 2,000 characters are used. |
 | `briefing_length` | `standard` | Choose `short`, `standard` or `detailed` for about 120, 280 or 500 words. |
 | `briefing_targets` | `[]` | Companion App actions for briefing previews only. |
 | `briefing_quiet_start` | `22:00` | Pause brief delivery at this time. |
@@ -105,6 +106,14 @@ with the schedule off. Check the available boards first. The first successful
 brief is final for that date, even if you later regenerate a board digest.
 Use **Edition** to revisit it and **Full briefing and sources** to open the
 cited threads.
+
+In Home Assistant, open **Morning brief → Edit prompt** to set the tone and
+focus of future manual and scheduled reports. For example, try “Use dry humor.
+Lead with technology and explain why posters disagree.” Clear the field and
+save to restore the default. You can also set **Morning brief prompt** in
+Configuration. Keep secrets out of this text. It goes to the configured model.
+Existing editions stay unchanged. Source requirements and neutral phone
+previews still apply. Board executive prompts remain separate.
 
 For daily delivery, find your phone in **Developer tools → Actions**. In
 Lurker's **Configuration**, enable **Schedule morning brief** and enter the

@@ -57,6 +57,9 @@ configuration:
   briefing_language:
     name: Briefing language
     description: Choose a language your Ollama model supports, such as English or Norwegian Bokmål.
+  briefing_prompt:
+    name: Morning brief prompt
+    description: Set the tone and focus of future briefs. For example, use plain language and lead with technology debates. Leave blank for the default. Only the first 2000 characters are used. Keep secrets out of prompts.
   briefing_length:
     name: Briefing length
     description: Choose short, standard or detailed for the full report. The phone preview stays concise.

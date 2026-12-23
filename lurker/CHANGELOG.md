@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+
+- V0.5.2 · Set the tone and focus of morning briefs
+
 ## 0.5.1
 
 - V0.5.1 · Keep supported morning brief stories when other citations fail

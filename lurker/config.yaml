@@ -1,5 +1,5 @@
 name: Lurker
-version: "0.5.1"
+version: "0.5.2"
 slug: lurker
 description: Scrape 4chan boards on a schedule and browse sentiment wordclouds in Home Assistant.
 url: https://github.com/snorrea/ha-apps/tree/main/lurker
@@ -53,6 +53,7 @@ options:
   briefing_enabled: false
   briefing_time: "08:00"
   briefing_language: English
+  briefing_prompt: ""
   briefing_length: standard
   briefing_targets: []
   briefing_quiet_start: "22:00"
@@ -248,6 +249,7 @@ schema:
   briefing_enabled: bool
   briefing_time: "match(^([01][0-9]|2[0-3]):[0-5][0-9]$)"
   briefing_language: str
+  briefing_prompt: str?
   briefing_length: list(short|standard|detailed)
   briefing_targets:
     - str
