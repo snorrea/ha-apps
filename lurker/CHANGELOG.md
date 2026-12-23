@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.11
+
+- Collect fresh posts for every digest board on request
+
 ## 0.4.10
 
 - Show board names in the digest picker and clarify queue statuses

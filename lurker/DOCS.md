@@ -100,11 +100,12 @@ edition and progress without starting a scrape or calling Ollama.
   additional boards wait in request order. Each board can be queued once.
   Collection continues while earlier digests generate. Restarting Lurker clears
   waiting requests.
-- **Generate all** uses saved posts. When some boards lack recent posts, the
-  button reads **Generate saved** and counts only boards with usable samples.
-- **Collect missing & generate all** scrapes only boards with missing, empty
-  or stale samples and uses saved posts for the rest. Each successful
-  collection queues its own digest.
+- **Collect & generate all** scrapes every configured digest board, even
+  when recent posts are available. Each board enters the generation queue
+  after its own collection succeeds. If collection fails, its previous
+  edition stays intact.
+- **Generate saved** skips collection and counts only boards with usable
+  recent samples.
 
 Each board digest covers all available text posts from up to 12 highly
 engaged threads. Longer discussions are processed in batches. Open a topic
