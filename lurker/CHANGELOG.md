@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.4
+
+- V0.5.4 · Refresh dashboard controls after updates and improve iPhone speech playback
+
 ## 0.5.3
 
 - V0.5.3 · Listen to digest themes and morning briefs with local Piper or a device voice
