@@ -47,6 +47,10 @@ configuration:
     name: Saved digests (days)
     description: Keep each edition and its executive summary for this many days. Shortening the period deletes older editions.
 
+  piper_entity:
+    name: Local Piper voice
+    description: Enter the Home Assistant entity ID for local Piper speech, such as tts.piper or tts.piper_2. If unavailable, Lurker tries an installed voice on the listening device.
+
   # Morning brief
   briefing_enabled:
     name: Schedule morning brief

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3
+
+- V0.5.3 · Listen to digest themes and morning briefs with local Piper or a device voice
+
 ## 0.5.2
 
 - V0.5.2 · Set the tone and focus of morning briefs
