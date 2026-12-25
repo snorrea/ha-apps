@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.7
+
+- Preserve scrape plans and digest capture outcomes, and keep analytics gaps out of trends
+- Isolate discussion refresh recovery and retry cleanup independently
+- Separate board execution, cycle outcomes and history recovery from scheduling
+- Group discussion and briefing routes and share collection settings checks
+
 ## 0.5.6
 
 - V0.5.6 · Refresh discussion coverage and compare engagement with diversified digests
