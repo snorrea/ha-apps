@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.5
+
+- V0.5.5 · Prepare local speech when digests and briefings are saved
+
 ## 0.5.4
 
 - V0.5.4 · Refresh dashboard controls after updates and improve iPhone speech playback

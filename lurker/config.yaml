@@ -1,5 +1,5 @@
 name: Lurker
-version: "0.5.4"
+version: "0.5.5"
 slug: lurker
 description: Scrape 4chan boards on a schedule and browse sentiment wordclouds in Home Assistant.
 url: https://github.com/snorrea/ha-apps/tree/main/lurker
@@ -16,7 +16,7 @@ startup: application
 boot: auto
 # Supervisor maximum. Drain the in-flight board before SIGKILL on stop/backup.
 timeout: 300
-# Used for opted-in notifications and on-demand Piper speech through the Core API.
+# Used for opted-in notifications and local Piper speech through the Core API.
 homeassistant_api: true
 # Stop the app while Supervisor copies the history database and its sidecars.
 backup: cold
