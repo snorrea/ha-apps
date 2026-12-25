@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.8
+
+- Reject citation-only digest summaries and allow collapsing the executive summary
+
 ## 0.5.7
 
 - Preserve scrape plans and digest capture outcomes, and keep analytics gaps out of trends
