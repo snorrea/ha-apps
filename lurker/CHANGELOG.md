@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.6
+
+- V0.5.6 · Refresh discussion coverage and compare engagement with diversified digests
+
 ## 0.5.5
 
 - V0.5.5 · Prepare local speech when digests and briefings are saved
