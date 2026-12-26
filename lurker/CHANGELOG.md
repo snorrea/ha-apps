@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.9
+
+- Persist digest and collection jobs in SQLite and resume interrupted editions
+
 ## 0.5.8
 
 - Reject citation-only digest summaries and allow collapsing the executive summary
