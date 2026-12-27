@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- V0.6.0 · Navigate Lurker on mobile and compare rising topics across boards
+
 ## 0.5.9
 
 - Persist digest and collection jobs in SQLite and resume interrupted editions
