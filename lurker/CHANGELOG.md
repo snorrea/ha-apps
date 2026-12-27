@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+
+- V0.6.2 · Clarify scrape and digest actions and show queued or skipped boards
+
 ## 0.6.1
 
 - V0.6.1 · Collapse morning brief coverage and link every named digest board
