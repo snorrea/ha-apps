@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- V0.6.1 · Collapse morning brief coverage and link every named digest board
+
 ## 0.6.0
 
 - V0.6.0 · Navigate Lurker on mobile and compare rising topics across boards
