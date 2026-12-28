@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.4
+
+- V0.6.3 · Restore Explore suggestions during startup and allow in-place retries
+- V0.6.4 · Keep Explore suggestions open through mobile taps
+
 ## 0.6.2
 
 - V0.6.2 · Clarify scrape and digest actions and show queued or skipped boards
