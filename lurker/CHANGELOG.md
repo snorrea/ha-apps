@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.6
+
+- Gate Lurker v0.6.5 on Chromium and WebKit journeys, upgrades and recovery
+- Fix first-touch topic replacement and enforce single-action mobile flows in v0.6.6
+
 ## 0.6.4
 
 - V0.6.3 · Restore Explore suggestions during startup and allow in-place retries
