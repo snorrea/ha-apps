@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.7
+
+- Recover expired digest threads and distinguish partial scrapes from missing boards in v0.6.7
+
 ## 0.6.6
 
 - Gate Lurker v0.6.5 on Chromium and WebKit journeys, upgrades and recovery
