@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.9
+
+- Allow extra speech cache space while paired digest editions are active in v0.6.9
+
 ## 0.6.8
 
 - Preload Piper openings for both digest tabs and restore paired speech after restart in v0.6.8
