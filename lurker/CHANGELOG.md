@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.8
+
+- Preload Piper openings for both digest tabs and restore paired speech after restart in v0.6.8
+
 ## 0.6.7
 
 - Recover expired digest threads and distinguish partial scrapes from missing boards in v0.6.7
