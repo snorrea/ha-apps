@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.10
+
+- Make diversified digests permanent and validate Under the radar discoveries in v0.6.10
+
 ## 0.6.9
 
 - Allow extra speech cache space while paired digest editions are active in v0.6.9
