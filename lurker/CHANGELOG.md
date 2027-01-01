@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.12
+
+- Restore Piper audio on demand after a Lurker restart in v0.6.12
+
 ## 0.6.11
 
 - Resume large digests, contain model loops and recover stale samples in v0.6.11
