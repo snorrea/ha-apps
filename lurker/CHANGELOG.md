@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.13
+
+- Persist Piper passages across updates with separate 48-hour audio retention in v0.6.13
+
 ## 0.6.12
 
 - Restore Piper audio on demand after a Lurker restart in v0.6.12

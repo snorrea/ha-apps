@@ -53,6 +53,14 @@ restore deleted data. Check your backup before shortening retention.
 | `selected_discussion_boards` | `[]` | Choose discussion boards independently. Leave empty to disable discussion collection. |
 | `discussion_hours` | `48` | Hours to keep collected posts. Each digest covers the preceding 24 hours. |
 | `digest_days` | `30` | Days to keep saved editions and their executive summaries. Shortening this deletes older editions. |
+| `audio_retention_hours` | `48` | Hours to keep local Piper audio from digest or briefing generation (1–2160). Recordings expire with the edition if it expires sooner. |
+| `piper_entity` | `tts.piper` | Home Assistant entity for your local Piper voice. |
+
+Lurker saves the opening of each playable section to disk and prepares
+later passages as you listen. Updates and restarts reuse saved audio.
+Shortening **Audio retention (hours)** leaves written digests intact.
+Older passages play on demand. **Storage and backups** shows the disk
+space used by Piper audio. App backups exclude these recordings.
 
 ### Morning brief
 
