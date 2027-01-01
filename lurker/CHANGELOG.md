@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.15
+
+- Collapse source threads under each morning brief story
+
 ## 0.6.14
 
 - Collapse source links under each digest topic and show the thread count

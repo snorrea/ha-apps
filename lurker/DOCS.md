@@ -116,8 +116,8 @@ Configure discussion boards and a trusted Ollama server first. After generating
 the board digests, choose **Morning brief → Create today’s brief** to try it
 with the schedule off. Check the available boards first. The first successful
 brief is final for that date, even if you later regenerate a board digest.
-Use **Edition** to revisit it and **Full briefing and sources** to open the
-cited threads.
+Use **Edition** to revisit it. Open **Full briefing and sources** to read
+the stories. Expand **Source threads** under a story to see its links.
 
 In Home Assistant, open **Morning brief → Edit prompt** to set the tone and
 focus of future manual and scheduled reports. For example, try “Use dry humor.
