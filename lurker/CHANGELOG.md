@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.11
+
+- Resume large digests, contain model loops and recover stale samples in v0.6.11
+
 ## 0.6.10
 
 - Make diversified digests permanent and validate Under the radar discoveries in v0.6.10
