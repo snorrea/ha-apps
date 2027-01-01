@@ -48,6 +48,10 @@ restore deleted data. Check your backup before shortening retention.
 
 ### Discussion digests
 
+Expand **Source threads** under a topic to see the original links. The
+number in parentheses shows how many links are available. **Other source
+threads** lists the remaining threads included in the digest.
+
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `selected_discussion_boards` | `[]` | Choose discussion boards independently. Leave empty to disable discussion collection. |

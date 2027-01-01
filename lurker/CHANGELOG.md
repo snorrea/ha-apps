@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.14
+
+- Collapse source links under each digest topic and show the thread count
+
 ## 0.6.13
 
 - Persist Piper passages across updates with separate 48-hour audio retention in v0.6.13
