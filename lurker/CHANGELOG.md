@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.23
+
+- Fix races in scrape shutdown, cache retention, speech, settings and dashboard refreshes
+
 ## 0.6.22
 
 - Open both alerts via the registered HA sidebar panel and exercise both notification links on mobile (v0.6.22)
