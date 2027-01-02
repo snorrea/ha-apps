@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.21
+
+- Gate phone alerts by Home Assistant dropdowns and preserve per-device delivery in v0.6.21
+
 ## 0.6.20
 
 - Group Lurker settings into six expandable sections and keep boards and schedules at the top
