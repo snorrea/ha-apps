@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.22
+
+- Open both alerts via the registered HA sidebar panel and exercise both notification links on mobile (v0.6.22)
+
 ## 0.6.21
 
 - Gate phone alerts by Home Assistant dropdowns and preserve per-device delivery in v0.6.21
