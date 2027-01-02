@@ -20,66 +20,31 @@ Lurker spaces API requests at least 1.1 seconds apart across boards, including r
 
 ## Options
 
-Open **Settings → Apps → Lurker → Configuration**. The tables follow the form order and show the keys used in the YAML editor.
+Open **Settings → Apps → Lurker → Configuration**. Choose boards and set
+the schedule at the top. Expand a section to change its settings, then
+save and restart Lurker.
+
+**Upgrading from the flat form**
+
+Let Lurker start once before editing the new form. It moves your saved
+values into sections automatically. Reload Configuration to see them.
+If Lurker cannot verify the settings, check Supervisor and restart Lurker
+before saving any changes.
+
+In the YAML editor, the first four keys stay at the top level. Indent
+the other keys under the section shown in each heading. When using the
+examples below, edit the existing sections and keep their other fields.
 
 ### Boards and schedule
 
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `selected_boards` | `biz - Business & Finance`, `pol - Politically Incorrect` | Choose boards for wordclouds and analytics. Clear both board lists to pause collection. |
+| `selected_discussion_boards` | `[]` | Choose discussion boards independently. Leave empty to disable discussion collection. |
 | `interval_hours` | `6` | Hours between scheduled scrapes. Shorter intervals produce more history. |
 | `run_on_startup` | `true` | Request an extra scrape if there is time before the next scheduled run. |
-| `max_threads` | `200` | Sample up to this many threads per board, most recently updated first. |
-| `request_delay_ms` | `1100` | Minimum delay between requests in milliseconds. Lurker enforces a minimum of 1,100 ms. |
-| `scrape_timeout_seconds` | `10800` | Time allowed for each board, including analysis. The default is three hours. |
 
-### History and storage
-
-| Option | Default | Meaning |
-| --- | --- | --- |
-| `history_retention_days` | `180` | Delete analytics snapshots and their wordclouds after this many days. |
-| `exact_wordcloud_retention_days` | `0` | Follow analytics history at 0. Set 7 for a week of exact clouds plus the latest per board and focus. Older clouds can be approximated from retained topics. |
-| `retention_days` | `30` | Delete legacy PNG and JSON files after this many days. Database snapshots are unaffected. |
-| `history_max_topics` | `1500` | Maximum topics saved per focus in each new snapshot. Use 0 for all topics. Lower limits can leave gaps in charts for less frequent terms. |
-| `nlp_cache_max_mib` | `256` | Soft disk budget in MiB for text analysis shared across boards. A larger cache can reduce repeated work. |
-
-Shorter retention periods apply to existing data. Raising a limit later cannot
-restore deleted data. Check your backup before shortening retention.
-
-### Discussion digests
-
-Expand **Source threads** under a topic to see the original links. The
-number in parentheses shows how many links are available. **Other source
-threads** lists the remaining threads included in the digest.
-
-| Option | Default | Meaning |
-| --- | --- | --- |
-| `selected_discussion_boards` | `[]` | Choose discussion boards independently. Leave empty to disable discussion collection. |
-| `discussion_hours` | `48` | Hours to keep collected posts. Each digest covers the preceding 24 hours. |
-| `digest_days` | `30` | Days to keep saved editions and their executive summaries. Shortening this deletes older editions. |
-| `audio_retention_hours` | `48` | Hours to keep local Piper audio from digest or briefing generation (1–2160). Recordings expire with the edition if it expires sooner. |
-| `piper_entity` | `tts.piper` | Home Assistant entity for your local Piper voice. |
-
-Lurker saves the opening of each playable section to disk and prepares
-later passages as you listen. Updates and restarts reuse saved audio.
-Shortening **Audio retention (hours)** leaves written digests intact.
-Older passages play on demand. **Storage and backups** shows the disk
-space used by Piper audio. App backups exclude these recordings.
-
-### Morning brief
-
-| Option | Default | Meaning |
-| --- | --- | --- |
-| `briefing_enabled` | `false` | Schedule one consolidated edition per day. |
-| `briefing_time` | `08:00` | Start time on the app clock, in 24-hour HH:MM format. |
-| `briefing_language` | `English` | Language for generated stories and preview, such as Norwegian Bokmål. |
-| `briefing_prompt` | Empty | Optional tone and topic preferences for the report. Only the first 2,000 characters are used. |
-| `briefing_length` | `standard` | Choose `short`, `standard` or `detailed` for about 120, 280 or 500 words. |
-| `briefing_targets` | `[]` | Companion App actions for briefing previews only. |
-| `briefing_quiet_start` | `22:00` | Pause brief delivery at this time. |
-| `briefing_quiet_end` | `07:00` | Resume delivery. Equal start and end disable quiet hours. |
-
-### Ollama and executive summaries
+### Digests and summaries (`digests`)
 
 | Option | Default | Meaning |
 | --- | --- | --- |
@@ -90,11 +55,54 @@ space used by Piper audio. App backups exclude these recordings.
 | `executive_prompt` | Empty | Give the model a reader, focus and length. Leave blank to skip automatic executive summaries unless a board has its own prompt. |
 | `executive_board_prompts` | `[]` | Each entry pairs a short `board` code such as `g` with a `prompt` that replaces the shared instructions for that board. |
 
-### Notifications and logging
+### Morning brief (`morning_brief`)
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `briefing_enabled` | `false` | Schedule one consolidated edition per day. |
+| `briefing_time` | `08:00` | Start time on the app clock, in 24-hour HH:MM format. |
+| `briefing_language` | `English` | Language for generated stories and preview, such as Norwegian Bokmål. |
+| `briefing_length` | `standard` | Choose `short`, `standard` or `detailed` for about 120, 280 or 500 words. |
+| `briefing_prompt` | Empty | Optional tone and topic preferences for the report. Only the first 2,000 characters are used. |
+
+### Phone notifications (`notifications`)
 
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `notification_targets` | `[]` | Add one Companion App action per phone, such as `notify.mobile_app_my_iphone`, for fresh analysis alerts. Leave empty to disable them. |
+| `briefing_targets` | `[]` | Companion App actions for briefing previews only. |
+| `briefing_quiet_start` | `22:00` | Pause brief delivery at this time. |
+| `briefing_quiet_end` | `07:00` | Resume delivery. Equal start and end disable quiet hours. |
+
+### Voice and playback (`speech`)
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `piper_entity` | `tts.piper` | Home Assistant entity for your local Piper voice. |
+| `audio_retention_hours` | `48` | Hours to keep local Piper audio from digest or briefing generation (1–2160). Recordings expire with the edition if it expires sooner. |
+| `piper_cooldown_seconds` | `20` | Minimum pause between background recordings in seconds (1–300). |
+
+### Data retention (`retention`)
+
+Shorter retention periods permanently delete older data. Check your backup first.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `history_retention_days` | `180` | Delete analytics snapshots and their wordclouds after this many days. |
+| `exact_wordcloud_retention_days` | `0` | Follow analytics history at 0. Set 7 for a week of exact clouds plus the latest per board and focus. Older clouds can be approximated from retained topics. |
+| `discussion_hours` | `48` | Hours to keep collected posts. Each digest covers the preceding 24 hours. |
+| `digest_days` | `30` | Days to keep saved editions and their executive summaries. Shortening this deletes older editions. |
+| `retention_days` | `30` | Delete legacy PNG and JSON files after this many days. Database snapshots are unaffected. |
+
+### Advanced settings (`advanced`)
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `max_threads` | `200` | Sample up to this many threads per board, most recently updated first. |
+| `request_delay_ms` | `1100` | Minimum delay between requests in milliseconds. Lurker enforces a minimum of 1,100 ms. |
+| `scrape_timeout_seconds` | `10800` | Time allowed for each board, including analysis. The default is three hours. |
+| `history_max_topics` | `1500` | Maximum topics saved per focus in each new snapshot. Use 0 for all topics. Lower limits can leave gaps in charts for less frequent terms. |
+| `nlp_cache_max_mib` | `256` | Soft disk budget in MiB for text analysis shared across boards. A larger cache can reduce repeated work. |
 | `log_level` | `info` | Choose `debug` for troubleshooting, `info` for progress, or `warning` or `error` for fewer messages. |
 
 Under **Network**, leave `8099/tcp` disabled for normal Home Assistant Ingress access. Set a host port only for direct dashboard access.
@@ -109,6 +117,18 @@ the short codes. Clear both lists to pause collection.
 In the YAML editor, use `selected_boards` for the list of labels. If migration
 reports an invalid saved entry, select the intended boards in Configuration,
 save, and restart Lurker.
+
+### Reading and listening to digests
+
+Expand **Source threads** under a topic to see the original links. The
+number in parentheses shows how many links are available. **Other source
+threads** lists the remaining threads included in the digest.
+
+Lurker saves the opening of each playable section to disk and prepares
+later passages as you listen. Updates and restarts reuse saved audio.
+Shortening **Audio retention (hours)** leaves written digests intact.
+Older passages play on demand. **Storage and backups** shows the disk
+space used by Piper audio. App backups exclude these recordings.
 
 ## Morning brief and phone delivery
 
@@ -128,19 +148,23 @@ Existing editions stay unchanged. Source requirements and neutral phone
 previews still apply. Board executive prompts remain separate.
 
 For daily delivery, find your phone in **Developer tools → Actions**. In
-Lurker's **Configuration**, enable **Schedule morning brief** and enter the
-action under **Morning brief phones**. Save and restart. For example, add
-these settings to your existing YAML configuration.
+Lurker’s **Configuration**, open **Morning brief** and enable **Schedule morning brief**.
+Then open **Phone notifications** and enter the action under **Morning brief phones**.
+Save and restart. In YAML, update the corresponding fields in both sections.
 
 ```yaml
-briefing_enabled: true
-briefing_time: "08:00"
-briefing_language: English
-briefing_length: standard
-briefing_targets:
-  - notify.mobile_app_my_iphone
-briefing_quiet_start: "22:00"
-briefing_quiet_end: "07:00"
+morning_brief:
+  briefing_enabled: true
+  briefing_time: "08:00"
+  briefing_language: English
+  briefing_length: standard
+  briefing_prompt: ""
+notifications:
+  notification_targets: []
+  briefing_targets:
+    - notify.mobile_app_my_iphone
+  briefing_quiet_start: "22:00"
+  briefing_quiet_end: "07:00"
 ```
 
 Leave `briefing_targets` empty for in-app use only. Word cloud notifications
@@ -175,7 +199,7 @@ Upgrades retain existing digests and leave scheduled briefings off.
 
 ## Running a discussion digest
 
-Choose **Discussion boards** independently of **Boards**. Scheduled scrapes and
+Choose **Discussion boards** independently of **Analytics boards**. Scheduled scrapes and
 **Run now** fetch shared boards once. Extra discussion boards collect posts
 only and can lengthen the cycle.
 

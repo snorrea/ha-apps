@@ -1,5 +1,5 @@
 name: Lurker
-version: "0.6.19"
+version: "0.6.20"
 slug: lurker
 description: Scrape 4chan boards on a schedule and browse sentiment wordclouds in Home Assistant.
 url: https://github.com/snorrea/ha-apps/tree/main/lurker
@@ -35,48 +35,129 @@ options:
   selected_boards:
     - biz - Business & Finance
     - pol - Politically Incorrect
+  selected_discussion_boards: []
   interval_hours: 6
   run_on_startup: true
-  max_threads: 200
-  request_delay_ms: 1100
-  scrape_timeout_seconds: 10800
 
-  history_retention_days: 180
-  exact_wordcloud_retention_days: 0
-  retention_days: 30
-  history_max_topics: 1500
-  nlp_cache_max_mib: 256
+  digests:
+    ollama_url: ""
+    ollama_model: "qwen3.5:9b"
+    ollama_prompt_profile: auto
+    nsfw_filter: true
+    executive_prompt: ""
+    executive_board_prompts: []
 
-  selected_discussion_boards: []
-  discussion_hours: 48
-  digest_days: 30
-  audio_retention_hours: 48
-  piper_cooldown_seconds: 20
-  piper_entity: tts.piper
+  morning_brief:
+    briefing_enabled: false
+    briefing_time: "08:00"
+    briefing_language: English
+    briefing_length: standard
+    briefing_prompt: ""
 
-  briefing_enabled: false
-  briefing_time: "08:00"
-  briefing_language: English
-  briefing_prompt: ""
-  briefing_length: standard
-  briefing_targets: []
-  briefing_quiet_start: "22:00"
-  briefing_quiet_end: "07:00"
+  notifications:
+    notification_targets: []
+    briefing_targets: []
+    briefing_quiet_start: "22:00"
+    briefing_quiet_end: "07:00"
 
-  ollama_url: ""
-  ollama_model: "qwen3.5:9b"
-  ollama_prompt_profile: auto
-  nsfw_filter: true
-  executive_prompt: ""
-  executive_board_prompts: []
+  speech:
+    piper_entity: tts.piper
+    audio_retention_hours: 48
+    piper_cooldown_seconds: 20
 
-  notification_targets: []
-  log_level: info
+  retention:
+    history_retention_days: 180
+    exact_wordcloud_retention_days: 0
+    discussion_hours: 48
+    digest_days: 30
+    retention_days: 30
+
+  advanced:
+    max_threads: 200
+    request_delay_ms: 1100
+    scrape_timeout_seconds: 10800
+    history_max_topics: 1500
+    nlp_cache_max_mib: 256
+    log_level: info
 schema:
-  # Boards and schedule
-  # Supervisor validates before startup. A new key lets old options migrate
-  # through the self-options API after the app starts.
   selected_boards:
+    - "list(3 - 3DCG|\
+      a - Anime & Manga|\
+      aco - Adult Cartoons|\
+      adv - Advice|\
+      an - Animals & Nature|\
+      b - Random|\
+      bant - International/Random|\
+      biz - Business & Finance|\
+      c - Anime/Cute|\
+      cgl - Cosplay & EGL|\
+      ck - Food & Cooking|\
+      cm - Cute/Male|\
+      co - Comics & Cartoons|\
+      d - Hentai/Alternative|\
+      diy - Do-It-Yourself|\
+      e - Ecchi|\
+      f - Flash|\
+      fa - Fashion|\
+      fit - Fitness|\
+      g - Technology|\
+      gd - Graphic Design|\
+      gif - Adult GIF|\
+      h - Hentai|\
+      hc - Hardcore|\
+      his - History & Humanities|\
+      hm - Handsome Men|\
+      hr - High Resolution|\
+      i - Oekaki|\
+      ic - Artwork/Critique|\
+      int - International|\
+      jp - Otaku Culture|\
+      k - Weapons|\
+      lgbt - LGBT|\
+      lit - Literature|\
+      m - Mecha|\
+      mlp - Pony|\
+      mu - Music|\
+      n - Transportation|\
+      news - Current News|\
+      o - Auto|\
+      out - Outdoors|\
+      p - Photography|\
+      po - Papercraft & Origami|\
+      pol - Politically Incorrect|\
+      pw - Professional Wrestling|\
+      qst - Quests|\
+      r9k - ROBOT9001|\
+      s - Sexy Beautiful Women|\
+      s4s - Shit 4chan Says|\
+      sci - Science & Math|\
+      soc - Cams & Meetups|\
+      sp - Sports|\
+      t - Torrents|\
+      tg - Traditional Games|\
+      toy - Toys|\
+      trash - Off-Topic|\
+      trv - Travel|\
+      tv - Television & Film|\
+      u - Yuri|\
+      v - Video Games|\
+      vg - Video Game Generals|\
+      vip - Very Important Posts|\
+      vm - Video Games/Multiplayer|\
+      vmg - Video Games/Mobile|\
+      vp - Pokémon|\
+      vr - Retro Games|\
+      vrpg - Video Games/RPG|\
+      vst - Video Games/Strategy|\
+      vt - Virtual YouTubers|\
+      w - Anime/Wallpapers|\
+      wg - Wallpapers/General|\
+      wsg - Worksafe GIF|\
+      wsr - Worksafe Requests|\
+      x - Paranormal|\
+      xs - Extreme Sports|\
+      y - Yaoi)"
+  selected_discussion_boards:
     - "list(3 - 3DCG|\
       a - Anime & Manga|\
       aco - Adult Cartoons|\
@@ -155,128 +236,51 @@ schema:
       y - Yaoi)"
   interval_hours: int(1,168)
   run_on_startup: bool
-  max_threads: int(1,500)
-  # Values below 1100 are raised to 1100 (4chan API limit: 1 request/second).
-  request_delay_ms: int(0,10000)
-  scrape_timeout_seconds: int(300,86400)
 
-  # History and storage
-  history_retention_days: int(1,3650)
-  exact_wordcloud_retention_days: int(0,3650)
-  retention_days: int(1,365)
-  # 0 stores every term; a positive cap bounds SQLite writes per focus/run.
-  history_max_topics: int(0,10000)
-  nlp_cache_max_mib: int(1,)
+  digests:
+    ollama_url: str?
+    ollama_model: str
+    ollama_prompt_profile: list(auto|generic|qwen3.5|llama3)?
+    nsfw_filter: bool
+    executive_prompt: str?
+    executive_board_prompts:
+      - board: str
+        prompt: str
 
-  # Discussion digests
-  selected_discussion_boards:
-    - "list(3 - 3DCG|\
-      a - Anime & Manga|\
-      aco - Adult Cartoons|\
-      adv - Advice|\
-      an - Animals & Nature|\
-      b - Random|\
-      bant - International/Random|\
-      biz - Business & Finance|\
-      c - Anime/Cute|\
-      cgl - Cosplay & EGL|\
-      ck - Food & Cooking|\
-      cm - Cute/Male|\
-      co - Comics & Cartoons|\
-      d - Hentai/Alternative|\
-      diy - Do-It-Yourself|\
-      e - Ecchi|\
-      f - Flash|\
-      fa - Fashion|\
-      fit - Fitness|\
-      g - Technology|\
-      gd - Graphic Design|\
-      gif - Adult GIF|\
-      h - Hentai|\
-      hc - Hardcore|\
-      his - History & Humanities|\
-      hm - Handsome Men|\
-      hr - High Resolution|\
-      i - Oekaki|\
-      ic - Artwork/Critique|\
-      int - International|\
-      jp - Otaku Culture|\
-      k - Weapons|\
-      lgbt - LGBT|\
-      lit - Literature|\
-      m - Mecha|\
-      mlp - Pony|\
-      mu - Music|\
-      n - Transportation|\
-      news - Current News|\
-      o - Auto|\
-      out - Outdoors|\
-      p - Photography|\
-      po - Papercraft & Origami|\
-      pol - Politically Incorrect|\
-      pw - Professional Wrestling|\
-      qst - Quests|\
-      r9k - ROBOT9001|\
-      s - Sexy Beautiful Women|\
-      s4s - Shit 4chan Says|\
-      sci - Science & Math|\
-      soc - Cams & Meetups|\
-      sp - Sports|\
-      t - Torrents|\
-      tg - Traditional Games|\
-      toy - Toys|\
-      trash - Off-Topic|\
-      trv - Travel|\
-      tv - Television & Film|\
-      u - Yuri|\
-      v - Video Games|\
-      vg - Video Game Generals|\
-      vip - Very Important Posts|\
-      vm - Video Games/Multiplayer|\
-      vmg - Video Games/Mobile|\
-      vp - Pokémon|\
-      vr - Retro Games|\
-      vrpg - Video Games/RPG|\
-      vst - Video Games/Strategy|\
-      vt - Virtual YouTubers|\
-      w - Anime/Wallpapers|\
-      wg - Wallpapers/General|\
-      wsg - Worksafe GIF|\
-      wsr - Worksafe Requests|\
-      x - Paranormal|\
-      xs - Extreme Sports|\
-      y - Yaoi)"
-  discussion_hours: int(24,168)
-  digest_days: int(1,90)
-  audio_retention_hours: int(1,2160)
-  piper_cooldown_seconds: int(1,300)
-  piper_entity: 'match(^tts\.piper(_[a-z0-9_]+)?$)'
+  morning_brief:
+    briefing_enabled: bool
+    briefing_time: "match(^([01][0-9]|2[0-3]):[0-5][0-9]$)"
+    briefing_language: str
+    briefing_length: list(short|standard|detailed)
+    briefing_prompt: str?
 
-  # Morning brief
-  briefing_enabled: bool
-  briefing_time: "match(^([01][0-9]|2[0-3]):[0-5][0-9]$)"
-  briefing_language: str
-  briefing_prompt: str?
-  briefing_length: list(short|standard|detailed)
-  briefing_targets:
-    - str
-  briefing_quiet_start: "match(^([01][0-9]|2[0-3]):[0-5][0-9]$)"
-  briefing_quiet_end: "match(^([01][0-9]|2[0-3]):[0-5][0-9]$)"
+  notifications:
+    notification_targets:
+      - str
+    briefing_targets:
+      - str
+    briefing_quiet_start: "match(^([01][0-9]|2[0-3]):[0-5][0-9]$)"
+    briefing_quiet_end: "match(^([01][0-9]|2[0-3]):[0-5][0-9]$)"
 
-  # Ollama and executive summaries
-  ollama_url: str?
-  ollama_model: str
-  ollama_prompt_profile: list(auto|generic|qwen3.5|llama3)?
-  nsfw_filter: bool
-  executive_prompt: str?
-  executive_board_prompts:
-    - board: str
-      prompt: str
+  speech:
+    piper_entity: 'match(^tts\.piper(_[a-z0-9_]+)?$)'
+    audio_retention_hours: int(1,2160)
+    piper_cooldown_seconds: int(1,300)
 
-  # Notifications and logging
-  notification_targets:
-    - str
-  log_level: list(debug|info|warning|error)
+  retention:
+    history_retention_days: int(1,3650)
+    exact_wordcloud_retention_days: int(0,3650)
+    discussion_hours: int(24,168)
+    digest_days: int(1,90)
+    retention_days: int(1,365)
+
+  advanced:
+    max_threads: int(1,500)
+    request_delay_ms: int(0,10000)
+    scrape_timeout_seconds: int(300,86400)
+    history_max_topics: int(0,10000)
+    nlp_cache_max_mib: int(1,)
+    log_level: list(debug|info|warning|error)
 ports:
   8099/tcp: null
 ports_description:

@@ -1,122 +1,140 @@
 configuration:
-  # Boards and schedule
   selected_boards:
-    name: Boards
-    description: Choose boards for wordclouds and topic analytics. Discussion boards are selected separately. Clear both lists to pause collection.
-  interval_hours:
-    name: Scrape interval (hours)
-    description: Set how often Lurker checks all selected boards. Shorter intervals collect more snapshots and use more disk space.
-  run_on_startup:
-    name: Scrape on startup
-    description: Request an extra scrape when Lurker starts. Lurker skips it if it could delay the next scheduled run.
-  max_threads:
-    name: Threads per board
-    description: Limit how many threads Lurker samples per board, starting with the most recently updated. A smaller sample finishes faster.
-  request_delay_ms:
-    name: Request delay (ms)
-    description: Set the minimum time between 4chan requests. Lurker always waits at least 1,100 ms, even if you enter less.
-  scrape_timeout_seconds:
-    name: Time limit per board (seconds)
-    description: Allow this much time to collect and analyze one board before moving on. The default of 10,800 seconds is three hours.
-
-  # History and storage
-  history_retention_days:
-    name: Analytics history (days)
-    description: Shortening this period permanently deletes older snapshots, including their topic counts, sentiment scores and wordclouds.
-  exact_wordcloud_retention_days:
-    name: Exact wordclouds (days)
-    description: Use 0 to follow analytics history or 7 for a week plus the latest cloud per board and focus. Once exact inputs expire, saved topics can only approximate the original.
-  retention_days:
-    name: Legacy image and JSON files (days)
-    description: Delete older PNG and JSON files from earlier versions. This setting has no effect on wordclouds stored in the history database.
-  history_max_topics:
-    name: Saved topics per focus
-    description: Limit the topics saved for each focus in each new snapshot. Lower limits can leave rare topics out of charts and search. Use 0 to save all topics.
-  nlp_cache_max_mib:
-    name: Text analysis cache (MiB)
-    description: Set a disk budget for reusing text analysis across boards. A larger cache can speed up repeat scrapes. Analytics history has its own retention period.
-
-  # Discussion digests
+    name: Analytics boards
+    description: Choose boards for wordclouds and trends. Clear both board lists to pause collection.
   selected_discussion_boards:
     name: Discussion boards
-    description: Choose boards for discussion digests independently of Boards. Shared boards are fetched once. Additional boards collect posts only and can extend the scrape cycle. Clear this list to stop collecting discussion posts.
-  discussion_hours:
-    name: Discussion posts (hours)
-    description: Keep collected posts for this long so you can retry a digest. Each digest still covers the preceding 24 hours.
-  digest_days:
-    name: Saved digests (days)
-    description: Keep each edition and its executive summary for this many days. Shortening the period deletes older editions.
+    description: Collect posts for digests. Boards on both lists are fetched once. Set up Ollama under Digests and summaries.
+  interval_hours:
+    name: Scrape interval (hours)
+    description: How often to check both board lists (1–168 hours).
+  run_on_startup:
+    name: Scrape on startup
+    description: Run an extra scrape if there’s time before the next scheduled one.
 
-  audio_retention_hours:
-    name: Audio retention (hours)
-    description: Keep local Piper recordings for this many hours from digest or briefing generation, up to the lifetime of that edition. Older passages play on demand. Shortening this period removes older recordings.
-  piper_cooldown_seconds:
-    name: Piper background pause (seconds)
-    description: Minimum pause between background recordings (1–300 seconds). Slow or failed requests extend it. Playback skips the pause.
-  piper_entity:
-    name: Local Piper voice
-    description: Enter the Home Assistant entity ID for local Piper speech, such as tts.piper or tts.piper_2. If unavailable, Lurker tries an installed voice on the listening device.
-
-  # Morning brief
-  briefing_enabled:
-    name: Schedule morning brief
-    description: Combine today's saved discussion digests into one daily edition. Requires discussion boards and Ollama. Manual generation works with the schedule off.
-  briefing_time:
-    name: Morning brief time
-    description: Use HH:MM on the app clock. Allow time for overnight digests to finish. Retries and phone delivery stop after three hours or at midnight.
-  briefing_language:
-    name: Briefing language
-    description: Choose a language your Ollama model supports, such as English or Norwegian Bokmål.
-  briefing_prompt:
-    name: Morning brief prompt
-    description: Set the tone and focus of future briefs. For example, use plain language and lead with technology debates. Leave blank for the default. Only the first 2000 characters are used. Keep secrets out of prompts.
-  briefing_length:
-    name: Briefing length
-    description: Choose short, standard or detailed for the full report. The phone preview stays concise.
-  briefing_targets:
-    name: Morning brief phones
-    description: Add Companion App actions such as notify.mobile_app_my_iphone for scheduled briefings. Generated text may appear on the lock screen. Leave empty to disable brief notifications.
-  briefing_quiet_start:
-    name: Briefing quiet hours start
-    description: Stop sending brief notifications at this time (HH:MM). Set both times equal for no quiet hours.
-  briefing_quiet_end:
-    name: Briefing quiet hours end
-    description: Resume sending at this time (HH:MM) if the delivery window is still open.
-
-  # Ollama and executive summaries
-  ollama_url:
-    name: Ollama server URL
-    description: Enter a trusted server that can receive post text, such as http://desktop.local:11434. Leave blank to collect posts without generating digests.
-  ollama_model:
-    name: Ollama model
-    description: Enter the exact name and tag of a model installed on the server, such as qwen3.5:9b. The model must support structured JSON output.
-  ollama_prompt_profile:
-    name: Ollama prompt profile
-    description: Use auto to match instructions to the model name. Choose a profile manually if you use a custom model alias.
-  nsfw_filter:
-    name: NSFW filter
-    description: Ask the model to soften explicit wording in summaries. This cannot guarantee safe output. Turn off to retain more of the original wording.
-  executive_prompt:
-    name: Executive prompt
-    description: Tell Ollama who the summary is for and what to emphasize. Leave blank to skip automatic summaries unless a board has its own prompt.
-  executive_board_prompts:
-    name: Executive board prompts
-    description: Override the shared prompt for specific boards. For example, ask for a comparison of technical tradeoffs on /g/. Keep secrets out of prompts.
+  digests:
+    name: Digests and summaries
+    description: Choose how Ollama writes discussion digests and optional executive summaries.
     fields:
-      board:
-        name: Board code
-        description: Enter the short code of a discussion board, such as g for Technology.
-      prompt:
-        name: Summary instructions
-        description: Describe the focus, tone or length for this board. These instructions replace the shared executive prompt.
+      ollama_url:
+        name: Ollama server URL
+        description: Use a trusted server such as http://desktop.local:11434. It receives post text. Leave blank to collect posts without generating digests.
+      ollama_model:
+        name: Ollama model
+        description: Enter the installed model and tag, such as qwen3.5:9b. It must support structured JSON.
+      ollama_prompt_profile:
+        name: Ollama prompt profile
+        description: Use auto unless the model has a custom alias.
+      nsfw_filter:
+        name: NSFW filter
+        description: Ask Ollama to soften explicit language. The result can still contain explicit text.
+      executive_prompt:
+        name: Executive prompt
+        description: Describe the reader and focus. Leave blank to skip automatic summaries except on boards with their own prompt.
+      executive_board_prompts:
+        name: Executive board prompts
+        description: Replace the shared prompt for individual boards. Keep secrets out of prompts.
+        fields:
+          board:
+            name: Board code
+            description: Use the short code, such as g for Technology.
+          prompt:
+            name: Summary instructions
+            description: Set the focus, tone or length for this board.
 
-  # Notifications and logging
-  notification_targets:
-    name: Notification targets
-    description: Add one Companion App action per phone, such as notify.mobile_app_my_iphone, to receive analysis updates. Leave empty to disable notifications.
-  log_level:
-    name: Log level
-    description: Use info for routine progress or debug for troubleshooting. Choose warning to hide progress messages or error to show only failures.
+  morning_brief:
+    name: Morning brief
+    description: Combine saved digests into one daily report. Set up discussion boards and Ollama first.
+    fields:
+      briefing_enabled:
+        name: Schedule morning brief
+        description: You can still create briefs manually. Set up delivery under Phone notifications.
+      briefing_time:
+        name: Start time
+        description: Use the app’s clock (HH:MM). Allow time for overnight digests to finish.
+      briefing_language:
+        name: Language
+        description: Use a language your model supports, such as English or Norwegian Bokmål.
+      briefing_length:
+        name: Report length
+        description: Short, standard and detailed aim for 120, 280 and 500 words. Phone previews stay short.
+      briefing_prompt:
+        name: Morning brief prompt
+        description: Set the tone and focus or leave blank for the default. Only the first 2,000 characters are used. Omit secrets.
+
+  notifications:
+    name: Phone notifications
+    description: Use a Companion App action for each phone, such as notify.mobile_app_my_iphone. Leave either list empty to turn off those alerts.
+    fields:
+      notification_targets:
+        name: Wordcloud alerts
+        description: Notify these phones when a scrape updates wordclouds.
+      briefing_targets:
+        name: Morning brief phones
+        description: Send scheduled previews to these phones. Generated text may appear on the lock screen.
+      briefing_quiet_start:
+        name: Pause brief alerts at
+        description: Use HH:MM. Set both times equal to turn off quiet hours.
+      briefing_quiet_end:
+        name: Resume brief alerts at
+        description: Use HH:MM. Delivery ends three hours after the scheduled brief or at midnight, whichever comes first.
+
+  speech:
+    name: Voice and playback
+    description: Piper reads digests and morning briefs aloud. If unavailable, Lurker tries a voice on the listening device.
+    fields:
+      piper_entity:
+        name: Local Piper voice
+        description: Enter a local Piper entity ID, such as tts.piper or tts.piper_2.
+      audio_retention_hours:
+        name: Audio retention (hours)
+        description: Keep recordings for 1–2,160 hours, up to the edition’s lifetime. Older passages play on demand.
+      piper_cooldown_seconds:
+        name: Piper background pause (seconds)
+        description: Wait 1–300 seconds between background recordings. Playback skips this pause.
+
+  retention:
+    name: Data retention
+    description: Shorter periods can permanently delete existing data. Check your backup before reducing them.
+    fields:
+      history_retention_days:
+        name: Analytics history (days)
+        description: Keep snapshots, topic counts, sentiment and wordclouds for 1–3,650 days.
+      exact_wordcloud_retention_days:
+        name: Exact wordclouds (days)
+        description: Use 0 to follow analytics history. Otherwise keep exact images for this long plus the latest per board and focus. Older clouds are approximate.
+      discussion_hours:
+        name: Discussion posts (hours)
+        description: Keep posts for 24–168 hours for retries. Each digest covers 24 hours.
+      digest_days:
+        name: Digests and briefs (days)
+        description: Keep editions, summaries and delivery records for 1–90 days.
+      retention_days:
+        name: Legacy files (days)
+        description: Keep old PNG and JSON files for 1–365 days. Database history is separate.
+
+  advanced:
+    name: Advanced settings
+    description: Adjust collection limits, storage budgets and logging.
+    fields:
+      max_threads:
+        name: Threads per board
+        description: Sample 1–500 threads per board, most recently updated first.
+      request_delay_ms:
+        name: Request delay (ms)
+        description: Lurker waits at least 1,100 ms between requests, even if you enter less.
+      scrape_timeout_seconds:
+        name: Time limit per board (seconds)
+        description: Allow 300–86,400 seconds for collection and analysis. The default is three hours.
+      history_max_topics:
+        name: Saved topics per focus
+        description: Use 0 to save all topics. Lower positive limits can leave rare terms out of charts and search.
+      nlp_cache_max_mib:
+        name: Text analysis cache (MiB)
+        description: More disk space lets Lurker reuse more analysis across scrapes.
+      log_level:
+        name: Log level
+        description: Use info for progress, debug for troubleshooting, or warning or error for fewer messages.
 
 network:
   8099/tcp: Leave disabled to open Lurker through Home Assistant Ingress. Set a host port only if you need direct dashboard access.

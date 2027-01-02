@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.20
+
+- Group Lurker settings into six expandable sections and keep boards and schedules at the top
+
 ## 0.6.19
 
 - Bound Piper renders and stream digest continuations on demand in v0.6.19
