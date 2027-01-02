@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.16
+
+- Keep oversized digest notes and verified citations, and log coverage and retries in v0.6.16
+
 ## 0.6.15
 
 - Collapse source threads under each morning brief story
