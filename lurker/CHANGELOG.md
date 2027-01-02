@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.18
+
+- Verify multiple supporting phrases for a single discovery source in v0.6.18
+
 ## 0.6.17
 
 - Pace Piper prefetch, prioritize playback and restore archived speech on demand in v0.6.17
