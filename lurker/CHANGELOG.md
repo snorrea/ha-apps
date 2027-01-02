@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.19
+
+- Bound Piper renders and stream digest continuations on demand in v0.6.19
+
 ## 0.6.18
 
 - Verify multiple supporting phrases for a single discovery source in v0.6.18
