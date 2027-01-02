@@ -50,6 +50,9 @@ configuration:
   audio_retention_hours:
     name: Audio retention (hours)
     description: Keep local Piper recordings for this many hours from digest or briefing generation, up to the lifetime of that edition. Older passages play on demand. Shortening this period removes older recordings.
+  piper_cooldown_seconds:
+    name: Piper background pause (seconds)
+    description: Minimum pause between background recordings (1–300 seconds). Slow or failed requests extend it. Playback skips the pause.
   piper_entity:
     name: Local Piper voice
     description: Enter the Home Assistant entity ID for local Piper speech, such as tts.piper or tts.piper_2. If unavailable, Lurker tries an installed voice on the listening device.

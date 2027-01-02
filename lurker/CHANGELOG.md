@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.17
+
+- Pace Piper prefetch, prioritize playback and restore archived speech on demand in v0.6.17
+
 ## 0.6.16
 
 - Keep oversized digest notes and verified citations, and log coverage and retries in v0.6.16
