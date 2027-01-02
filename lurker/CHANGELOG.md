@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.24
+
+- Recover the morning brief after restarts without repeating generation
+
 ## 0.6.23
 
 - Fix races in scrape shutdown, cache retention, speech, settings and dashboard refreshes
